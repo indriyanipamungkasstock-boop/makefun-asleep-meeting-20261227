@@ -9,6 +9,10 @@ middle is part of the line and must be kept exactly (U+2014).
 The file must contain exactly the 79-character line and nothing else:
 81 bytes in UTF-8 (the em dash takes 3 bytes), no trailing newline, so
 the output is byte-identical to the entry line itself.
+
+The humour works because "blinked in slow motion" reframes a
+twenty-minute nap as a single, polite blink -- an excuse nobody
+believes, which is exactly why it is funny.
 """
 
 from pathlib import Path
