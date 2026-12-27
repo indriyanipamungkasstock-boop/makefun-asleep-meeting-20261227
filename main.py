@@ -1,18 +1,34 @@
-"""Entry for make.fun: The Funniest One-Line Excuse for Falling Asleep in a Meeting.
+#!/usr/bin/env python3
+"""Write the one-line meeting excuse to /output/entry.txt.
 
-Writes one original, funny one-line excuse (at most 160 characters)
-to /output/entry.txt. Clean, everyday workplace humor.
+The joke: the speaker denies falling asleep and claims instead to have
+blinked in slow motion for twenty minutes -- a blink stretched into a
+twenty-minute nap, delivered as a deadpan apology. The em dash in the
+middle is part of the line and must be kept exactly (U+2014).
+
+The file must contain exactly the 79-character line and nothing else:
+81 bytes in UTF-8 (the em dash takes 3 bytes), no trailing newline, so
+the output is byte-identical to the entry line itself.
 """
 
-import os
+from pathlib import Path
 
-EXCUSE = "Sorry \u2014 I didn't fall asleep, I just blinked in slow motion for twenty minutes."
+EXCUSE = (
+    "Sorry \u2014 I didn't fall asleep, "
+    "I just blinked in slow motion for twenty minutes."
+)
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
+def write_entry(path: Path = OUTPUT_PATH) -> int:
+    """Write the excuse line with no trailing newline; return byte count."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path.write_bytes(EXCUSE.encode("utf-8"))
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
